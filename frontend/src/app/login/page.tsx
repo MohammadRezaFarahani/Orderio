@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { BarChart3, ShieldCheck, Zap } from "lucide-react";
 
 import { LoginForm } from "@/components/auth/login-form";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { siteConfig } from "@/config/nav";
+import { TENANT_COOKIE } from "@/lib/auth/constants";
 
 export const metadata: Metadata = { title: "ورود | نبیولا" };
 
@@ -13,7 +15,20 @@ const features = [
   { icon: ShieldCheck, title: "امن و قابل اعتماد", text: "کنترل دسترسی بر اساس نقش‌ها." },
 ];
 
-export default function LoginPage() {
+const notices: Record<string, string> = {
+  expired: "نشست شما منقضی شده است. لطفاً دوباره وارد شوید.",
+  "password-changed": "رمز عبور تغییر کرد. با رمز جدید وارد شوید.",
+};
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; reason?: string }>;
+}) {
+  const { next, reason } = await searchParams;
+  const lastTenant = (await cookies()).get(TENANT_COOKIE)?.value;
+  const defaultTenant = lastTenant ?? process.env.DEFAULT_TENANT ?? "";
+
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
       {/* form side */}
@@ -36,7 +51,11 @@ export default function LoginPage() {
             </p>
           </div>
           <div className="rounded-2xl border bg-card p-6 shadow-sm">
-            <LoginForm />
+            <LoginForm
+              defaultTenant={defaultTenant}
+              next={next}
+              notice={reason ? notices[reason] : undefined}
+            />
           </div>
           <p className="mt-6 text-center text-sm text-muted-foreground">
             حساب کاربری ندارید؟{" "}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronsUpDown, LogOut, Settings, ShieldCheck, User } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { logout } from "@/lib/auth/actions";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -62,9 +63,9 @@ export function NavUser({
             sideOffset={10}
           >
             <DropdownMenuItem asChild>
-              <Link href="/settings/general">
+              <Link href="/profile">
                 <User className="text-muted-foreground" />
-                پروفایل
+                پروفایل من
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
@@ -74,10 +75,15 @@ export function NavUser({
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive">
-              <LogOut />
-              خروج
-            </DropdownMenuItem>
+            {/* a real <form> so logout also works without JavaScript */}
+            <form action={logout}>
+              <DropdownMenuItem variant="destructive" asChild>
+                <button type="submit" className="w-full">
+                  <LogOut />
+                  خروج
+                </button>
+              </DropdownMenuItem>
+            </form>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

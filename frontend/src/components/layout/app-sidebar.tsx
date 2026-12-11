@@ -9,7 +9,10 @@ import {
 } from "@/components/ui/sidebar";
 import { siteConfig } from "@/config/nav";
 
-export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({
+  user,
+  ...props
+}: React.ComponentProps<typeof Sidebar> & { user: { name: string; role: string; initials: string } }) {
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader className="h-16 shrink-0 justify-center border-b p-0 px-7 group-data-[collapsible=icon]:px-0">
@@ -26,7 +29,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         </div>
       </SidebarHeader>
       <SidebarHeader className="p-4 pb-0 group-data-[collapsible=icon]:px-2">
-        <NavUser user={siteConfig.user} wide />
+        <NavUser user={user} wide />
       </SidebarHeader>
       <SidebarContent className="px-2 pt-3">
         <NavMain />

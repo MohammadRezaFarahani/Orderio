@@ -1,9 +1,11 @@
 import {
   BarChart3,
+  Building2,
   LayoutDashboard,
   LifeBuoy,
   Settings,
   ShoppingBag,
+  User,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -12,6 +14,8 @@ export type NavItem = {
   title: string;
   href: string;
   icon?: LucideIcon;
+  /** Visible only to users having at least one of these roles (undefined = everyone). */
+  roles?: string[];
   items?: { title: string; href: string }[];
 };
 
@@ -23,7 +27,6 @@ export type NavGroup = {
 export const siteConfig = {
   name: "نبیولا",
   description: "پنل مدیریت",
-  user: { name: "محمد فراهانی", role: "مدیر کل", initials: "مف" },
 };
 
 export const navGroups: NavGroup[] = [
@@ -54,21 +57,15 @@ export const navGroups: NavGroup[] = [
           { title: "محصولات", href: "/sales/products" },
         ],
       },
-      {
-        title: "کاربران",
-        href: "/users",
-        icon: Users,
-        items: [
-          { title: "همه کاربران", href: "/users/all" },
-          { title: "نقش‌ها", href: "/users/roles" },
-        ],
-      },
+      { title: "کاربران", href: "/users", icon: Users, roles: ["Admin"] },
+      { title: "سازمان‌ها", href: "/tenants", icon: Building2, roles: ["SuperAdmin"] },
       { title: "تیکت‌ها", href: "/tickets", icon: LifeBuoy },
     ],
   },
   {
     label: "سیستم",
     items: [
+      { title: "پروفایل من", href: "/profile", icon: User },
       {
         title: "تنظیمات",
         href: "/settings",
@@ -82,21 +79,37 @@ export const navGroups: NavGroup[] = [
   },
 ];
 
-/** All concrete routes (except "/") that appear in the sidebar. */
+/** Pages that exist but are not in the sidebar. */
+export type NavRoute = {
+  href: string;
+  title: string;
+  parent?: string;
+  icon?: LucideIcon;
+  roles?: string[];
+};
+
+const extraRoutes: NavRoute[] = [];
+
+/** All concrete routes (except "/") that can be reached from the UI. */
 export function getNavRoutes() {
-  const routes: { href: string; title: string; parent?: string; icon?: LucideIcon }[] = [];
+  const routes: NavRoute[] = [];
   for (const group of navGroups) {
     for (const item of group.items) {
       if (item.items) {
         for (const sub of item.items) {
-          routes.push({ href: sub.href, title: sub.title, parent: item.title, icon: item.icon });
+          routes.push({ href: sub.href, title: sub.title, parent: item.title, icon: item.icon, roles: item.roles });
         }
       } else if (item.href !== "/") {
-        routes.push({ href: item.href, title: item.title, icon: item.icon });
+        routes.push({ href: item.href, title: item.title, icon: item.icon, roles: item.roles });
       }
     }
   }
-  return routes;
+  return [...routes, ...extraRoutes];
+}
+
+/** True when the user holds at least one required role (or none is required). */
+export function canAccess(userRoles: string[], required?: string[]) {
+  return !required || required.length === 0 || required.some((r) => userRoles.includes(r));
 }
 
 export function getPageMeta(pathname: string) {

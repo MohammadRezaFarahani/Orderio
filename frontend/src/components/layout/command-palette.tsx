@@ -7,7 +7,8 @@ import { Dialog } from "radix-ui";
 import { useTheme } from "next-themes";
 
 import { cn } from "@/lib/utils";
-import { getNavRoutes } from "@/config/nav";
+import { useSession } from "@/components/auth/session-provider";
+import { canAccess, getNavRoutes } from "@/config/nav";
 
 export function CommandPalette({
   open,
@@ -18,12 +19,13 @@ export function CommandPalette({
 }) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
+  const { roles } = useSession();
   const [q, setQ] = React.useState("");
   const [idx, setIdx] = React.useState(0);
 
   const items = [
     { label: "رفتن به داشبورد", icon: LayoutDashboard, run: () => router.push("/") },
-    ...getNavRoutes().map((r) => ({
+    ...getNavRoutes().filter((r) => canAccess(roles, r.roles)).map((r) => ({
       label: `رفتن به ${r.title}`,
       icon: r.icon ?? LayoutDashboard,
       run: () => router.push(r.href),

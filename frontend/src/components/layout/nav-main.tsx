@@ -19,7 +19,8 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import { navGroups } from "@/config/nav";
+import { useSession } from "@/components/auth/session-provider";
+import { canAccess, navGroups } from "@/config/nav";
 
 const itemBase =
   "h-11 gap-3 rounded-xl px-3 text-[15px] font-medium text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground active:scale-[0.98] data-[active=true]:bg-sidebar-primary/10 data-[active=true]:font-medium data-[active=true]:text-sidebar-primary data-[active=true]:hover:bg-sidebar-primary/10 [&>svg]:size-5 [&>svg]:stroke-[1.8] data-[active=true]:[&>svg]:stroke-[2.2] [&>svg]:transition-transform [&>svg]:duration-200 hover:[&>svg]:scale-110 group-data-[collapsible=icon]:size-11! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!";
@@ -30,10 +31,14 @@ function isActive(pathname: string, href: string) {
 
 export function NavMain() {
   const pathname = usePathname();
+  const { roles } = useSession();
+  const groups = navGroups
+    .map((group) => ({ ...group, items: group.items.filter((item) => canAccess(roles, item.roles)) }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <>
-      {navGroups.map((group) => (
+      {groups.map((group) => (
         <SidebarGroup key={group.label} className="py-0 pb-5">
           <SidebarGroupLabel className="mb-1 h-auto px-3 text-[12px] font-semibold text-sidebar-muted">
             {group.label}
