@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../Admin.Modules.Users.Application/Admin.Modules.Users.Application.csproj" />
+    <ProjectReference Include="../../../BuildingBlocks/Admin.BuildingBlocks.Presentation/Admin.BuildingBlocks.Presentation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

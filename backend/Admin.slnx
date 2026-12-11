@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/Admin.BuildingBlocks.Application/Admin.BuildingBlocks.Application.csproj" />
+    <Project Path="src/BuildingBlocks/Admin.BuildingBlocks.Domain/Admin.BuildingBlocks.Domain.csproj" />
+    <Project Path="src/BuildingBlocks/Admin.BuildingBlocks.Infrastructure/Admin.BuildingBlocks.Infrastructure.csproj" />
+    <Project Path="src/BuildingBlocks/Admin.BuildingBlocks.Presentation/Admin.BuildingBlocks.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/src/Host/">
+    <Project Path="src/Host/Admin.Api/Admin.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Migrations/">
+    <Project Path="src/Migrations/Admin.Migrations.PostgreSql/Admin.Migrations.PostgreSql.csproj" />
+    <Project Path="src/Migrations/Admin.Migrations.SqlServer/Admin.Migrations.SqlServer.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Users/">
+    <Project Path="src/Modules/Users/Admin.Modules.Users.Application/Admin.Modules.Users.Application.csproj" />
+    <Project Path="src/Modules/Users/Admin.Modules.Users.Domain/Admin.Modules.Users.Domain.csproj" />
+    <Project Path="src/Modules/Users/Admin.Modules.Users.Infrastructure/Admin.Modules.Users.Infrastructure.csproj" />
+    <Project Path="src/Modules/Users/Admin.Modules.Users.Presentation/Admin.Modules.Users.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Admin.ArchitectureTests/Admin.ArchitectureTests.csproj" />
+    <Project Path="tests/Admin.Modules.Users.UnitTests/Admin.Modules.Users.UnitTests.csproj" />
+  </Folder>
+</Solution>

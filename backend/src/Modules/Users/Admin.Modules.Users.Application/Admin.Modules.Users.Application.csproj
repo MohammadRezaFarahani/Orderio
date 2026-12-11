@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../Admin.Modules.Users.Domain/Admin.Modules.Users.Domain.csproj" />
+    <ProjectReference Include="../../../BuildingBlocks/Admin.BuildingBlocks.Application/Admin.BuildingBlocks.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Admin.Modules.Users.UnitTests" />
+  </ItemGroup>
+
+</Project>
